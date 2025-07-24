@@ -84,7 +84,7 @@ class Task(NestedSet):
 		if not doc:
 			throw(_("Project {0} does not exist.").format(self.project))
 		count = frappe.db.count("Task", {"project": self.project})
-		self.name = f"{get_abbr(doc.project_name, 3)}-{count+1}"
+		self.name = f"{get_abbr(doc.project_name, 3).upper()}-{count+1}"
 
 
 	def validate(self):
